@@ -7,6 +7,9 @@
 
 Use **After Effects scripts** (`.jsx`, `.jsxbin`) and **animation presets** (`.ffx`) in EffectCraft.
 
+**No scripts or presets are included.** This is only a helper: it connects EffectCraft with the scripts and presets you
+already have, so you can use them there.
+
 It is an external effect helper: a small program, `effectcraft-helper-script`, that EffectCraft starts next to
 itself. EffectCraft reads no `.ffx` files; the helper turns one into an EffectCraft preset when you apply it.
 
