@@ -68,16 +68,26 @@ EffectCraft they do the same for `.aep` projects.
 
 ## Build and use
 
-1. Install [Rust](https://rustup.rs), then run `cargo build --release` in this folder.
-   EffectCraft's own crates come from [khuxx/effectcraft `script-helper-base`](https://github.com/khuxx/effectcraft/tree/script-helper-base).
-2. Put `effectcraft-helper-script` in a folder called `helpers` next to EffectCraft. More places:
-   [external helpers](https://github.com/khuxx/effectcraft/blob/fix-presets/docs/external-helpers.md).
+1. Go to [Releases](https://github.com/khuxx/ec-script-and-preset-helper/releases/latest), download the latest zip for your system and unzip it.
+2. Close EffectCraft and start the install file in it:
+
+   | System | Start | It goes to |
+   |---|---|---|
+   | Windows | double-click `install.cmd` | `%APPDATA%\EffectCraft\helpers` |
+   | macOS | double-click `install.command` | `~/Library/Application Support/EffectCraft/helpers` |
+   | Linux | run `./install.sh` | `~/.config/effectcraft/helpers` |
+
+   Or do it by hand: make that folder and move `effectcraft-helper-script` into it. A folder called `helpers` next to the
+   EffectCraft program works too, for example in Program Files.
 3. In EffectCraft choose **Effect ▸ Scan for Effect Helpers**. Then add **Script and Preset Helper ▸ Search for Scripts
    and Presets** from the Effect menu to a layer and press **Search**. Scripts then show up under **File ▸ Scripts** and
    in the **Window** menu, presets in **Effects & Presets**.
 
 It looks in After Effects' own script and preset folders and in Program Files. To add a folder or a script, use
 **Effect ▸ Load Plug-ins Through Helper…**, then press **Search** again.
+
+To build it yourself: install [Rust](https://rustup.rs) and run `cargo build --release` in this folder. EffectCraft's own crates
+come from [khuxx/effectcraft `script-helper-base`](https://github.com/khuxx/effectcraft/tree/script-helper-base).
 
 To convert one script by hand: `effectcraft-helper-script prepare "My Script.jsx"`.
 
@@ -153,7 +163,9 @@ A preset's time is the average of a group of 14, with all its test pictures. The
 
 ## Limits
 
-- Windows 11 only so far. The standard folders are the Windows ones.
+- Used and checked with EffectCraft on Windows 11 only. The macOS and Linux downloads pass the helper's own tests, no more.
+- Linux has no After Effects, so add your script and preset folders yourself (see above).
+- The programs aren't signed, so Windows or macOS may ask before starting them the first time.
 - Not every script works. Scripts can use parts of After Effects that EffectCraft doesn't have.
 - A preset that needs a plug-in only draws if EffectCraft has that plug-in.
 - Scripts are programs. Only run the ones you trust.
