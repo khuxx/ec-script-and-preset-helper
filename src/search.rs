@@ -69,7 +69,7 @@ pub fn remember(path: &str) -> Result<(), String> {
 }
 
 /// The folders After Effects keeps scripts and presets in, then the user's own.
-/// shortcut: Windows only; add the macOS folders when the helper is built there.
+/// Linux has no After Effects: only the user's own.
 pub fn folders() -> Vec<PathBuf> {
     let env = |k: &str| std::env::var_os(k).map(PathBuf::from).unwrap_or_default();
     let below = |dir: PathBuf, prefix: &str, tail: &[&str]| -> Vec<PathBuf> {
@@ -79,6 +79,11 @@ pub fn folders() -> Vec<PathBuf> {
     let mut all = below(env("APPDATA").join("Adobe/After Effects"), "", &["Scripts"]);
     all.extend(below(env("USERPROFILE").join("Documents/Adobe"), "After Effects", &["User Presets"]));
     all.extend(below(env("ProgramFiles").join("Adobe"), "Adobe After Effects", &["Support Files/Scripts", "Support Files/Presets"]));
+    if cfg!(target_os = "macos") {
+        all.extend(below(env("HOME").join("Library/Preferences/Adobe/After Effects"), "", &["Scripts"]));
+        all.extend(below(env("HOME").join("Documents/Adobe"), "After Effects", &["User Presets"]));
+        all.extend(below("/Applications".into(), "Adobe After Effects", &["Scripts", "Presets"]));
+    }
     let own = settings().ok().and_then(|s| s.get("folders")?.as_array().cloned()).unwrap_or_default();
     all.extend(own.iter().filter_map(Value::as_str).map(PathBuf::from));
     all.retain(|p| p.exists());
