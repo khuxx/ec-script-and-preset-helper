@@ -17,7 +17,9 @@ itself. EffectCraft reads no `.ffx` files; the helper turns one into an EffectCr
 
 ## What you need
 
-The released EffectCraft can't use this helper yet. It needs these two pull requests:
+### To use the helper at all: two pull requests
+
+The released EffectCraft can't use this helper yet. It needs these two:
 
 | Pull request | Why |
 |---|---|
@@ -27,20 +29,42 @@ The released EffectCraft can't use this helper yet. It needs these two pull requ
 Until both are merged, build EffectCraft from
 [khuxx/effectcraft `fix-presets`](https://github.com/khuxx/effectcraft/tree/fix-presets), which has both.
 
-These make more scripts and presets work as in After Effects. The helper runs without them:
+### For everything else: the other pull requests
 
-| Pull request | What it adds |
-|---|---|
-| [#5763](https://github.com/storytold/effectcraft/pull/5763) | names, order and units of properties in scripts |
-| [#5768](https://github.com/storytold/effectcraft/pull/5768) | paint strokes and puppet pins in scripts |
-| [#5769](https://github.com/storytold/effectcraft/pull/5769) | viewer, menu numbers, root folder, project XMP |
-| [#5770](https://github.com/storytold/effectcraft/pull/5770) | the older JavaScript these scripts are written in |
-| [#5772](https://github.com/storytold/effectcraft/pull/5772) | trees, tabs, margins and sizes in script windows |
-| [#5773](https://github.com/storytold/effectcraft/pull/5773) | file and folder paths, dates, renaming |
-| [#5775](https://github.com/storytold/effectcraft/pull/5775) | `system.callSystem`, behind the file and network access setting |
-| [#5759](https://github.com/storytold/effectcraft/pull/5759), [#5760](https://github.com/storytold/effectcraft/pull/5760) | names, functions and remembered values in expressions |
-| [#5761](https://github.com/storytold/effectcraft/pull/5761), [#5762](https://github.com/storytold/effectcraft/pull/5762) | shapes, text, light and effect settings from After Effects files |
-| [#5735](https://github.com/storytold/effectcraft/pull/5735), [#5741](https://github.com/storytold/effectcraft/pull/5741) | text animators and built-in effects closer to After Effects |
+**You can use the helper without these, but not everything will work.** With only the two above, scripts and presets load and
+many of them work. Others stop with an error, or run and look different from After Effects, because EffectCraft itself is missing
+something they use. Each of these pull requests adds one of those missing parts.
+
+An example from our test: with only the two above, all 107 presets we tried loaded, but 10 of them had expressions that failed.
+With all of these, none did.
+
+**Scripts**
+
+| Pull request | What it adds | Without it |
+|---|---|---|
+| [#5763](https://github.com/storytold/effectcraft/pull/5763) | Properties have After Effects' names, order and units | a script doesn't find a property, or sets a wrong value (Drop Shadow's Opacity, for example) |
+| [#5768](https://github.com/storytold/effectcraft/pull/5768) | Paint strokes and puppet pins are where After Effects has them | scripts can't read, move or animate strokes and pins |
+| [#5769](https://github.com/storytold/effectcraft/pull/5769) | Viewer, menu command numbers, root folder, project XMP | scripts that use them stop or get a wrong answer |
+| [#5770](https://github.com/storytold/effectcraft/pull/5770) | The older JavaScript (ExtendScript) these scripts are written in | some scripts stop with an error before they do anything |
+| [#5772](https://github.com/storytold/effectcraft/pull/5772) | Trees, tabs, margins and sizes in script windows | some script windows don't open |
+| [#5773](https://github.com/storytold/effectcraft/pull/5773) | File and folder paths, dates and renaming | scripts that save or load files or settings can stop or look in the wrong place |
+| [#5775](https://github.com/storytold/effectcraft/pull/5775) | `system.callSystem`, only while the file and network access setting is on | scripts that run a system command stop |
+
+**Presets and scripts**
+
+| Pull request | What it adds | Without it |
+|---|---|---|
+| [#5759](https://github.com/storytold/effectcraft/pull/5759), [#5760](https://github.com/storytold/effectcraft/pull/5760) | More names and functions in expressions, and faster expressions | some expressions fail, so that setting doesn't move |
+| [#5735](https://github.com/storytold/effectcraft/pull/5735) | Text animators and selectors as in After Effects | some text presets look or move differently |
+| [#5741](https://github.com/storytold/effectcraft/pull/5741) | 16 built-in effects closer to After Effects | presets with noise, glow, blur, shadows and similar effects look different |
+| [#5740](https://github.com/storytold/effectcraft/pull/5740) | Speed of the first and last automatic keyframe | some animations start or end too softly |
+| [#5757](https://github.com/storytold/effectcraft/pull/5757) | Echo, CC Wide Time and Posterize Time work on an adjustment layer | these three do nothing there |
+| [#5736](https://github.com/storytold/effectcraft/pull/5736) | Camera blur of the Advanced 3D renderer | depth of field looks different |
+| [#5738](https://github.com/storytold/effectcraft/pull/5738) | Resizing a composition keeps the layers that show it in place | those layers move when a script resizes a composition |
+| [#5774](https://github.com/storytold/effectcraft/pull/5774) | 3D parents, deselected keyframes, Tone, rig controls | a 2D layer can jump when it gets a 3D parent |
+
+[#5761](https://github.com/storytold/effectcraft/pull/5761), [#5762](https://github.com/storytold/effectcraft/pull/5762) (shapes, text, lights and effect settings from After Effects files) are already inside the helper for presets. In
+EffectCraft they do the same for `.aep` projects.
 
 ## Build and use
 
