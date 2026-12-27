@@ -42,6 +42,8 @@ jobs:
         run: |
           case $RUNNER_OS in Windows) cp install/install.cmd pack/;; macOS) cp install/install.sh pack/install.command;; *) cp install/install.sh pack/;; esac
           cp LICENSE-MIT LICENSE-APACHE ATTRIBUTION.md pack/
+          cp install/README.md pack/README.txt
+          [ "$RUNNER_OS" != Windows ] || unix2dos pack/README.txt
           chmod 755 pack/effectcraft-helper-script* pack/install.*
       - name: The install file puts a working helper in place
         run: |
@@ -68,6 +70,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: |
           gh run download "$GITHUB_RUN_ID" -D all && mkdir dist && mv all/*/*.zip dist/ && cd dist && sha256sum *.zip > SHA256SUMS.txt
-          gh release create "$GITHUB_REF_NAME" --title "EC Script and Preset Helper $GITHUB_REF_NAME" --notes "Unofficial. Needs an EffectCraft with [#5157](https://github.com/storytold/effectcraft/pull/5157) and [#5805](https://github.com/storytold/effectcraft/pull/5805); see the readme." *
+          gh release create "$GITHUB_REF_NAME" --title "EC Script and Preset Helper $GITHUB_REF_NAME" --notes-file ../install/README.md *
