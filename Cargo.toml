@@ -1,0 +1,41 @@
+# ec-script-helper: After Effects script support for EffectCraft (unofficial, separate program).
+#
+# As an EffectCraft helper it lists scripts and `.ffx` presets (a Search button) and converts a preset when it is applied.
+#
+# `effectcraft-helper-script prepare <script.jsx>` writes an "AE mode" copy of a script: it answers
+# the host name from `host-name.txt` (default `aftereffects`) and gets After Effects' array maths
+# (`[x, y] / 2`), only for that copy. EffectCraft and every other script stay as they are.
+[package]
+name = "effectcraft-helper-script"
+description = "EffectCraft's script helper: AE-mode copies of After Effects scripts (host name, array maths)"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+publish = false
+
+[lib]
+name = "ec_script_helper"
+
+[dependencies]
+# EffectCraft's own crates, from a branch with the Presets pull request (storytold/effectcraft#5805, on top of #5157) and the import ones.
+# shortcut: a pinned commit on a fork; move to storytold/effectcraft once both are merged.
+effectcraft-expr = { git = "https://github.com/khuxx/effectcraft", rev = "723bad2030f7bc02dbdb7ad82ef4faeee1014b24" }
+effectcraft-effects = { git = "https://github.com/khuxx/effectcraft", rev = "723bad2030f7bc02dbdb7ad82ef4faeee1014b24" }
+effectcraft-helper-host = { git = "https://github.com/khuxx/effectcraft", rev = "723bad2030f7bc02dbdb7ad82ef4faeee1014b24" }
+effectcraft-aep = { git = "https://github.com/khuxx/effectcraft", rev = "723bad2030f7bc02dbdb7ad82ef4faeee1014b24" }
+effectcraft-color = { git = "https://github.com/khuxx/effectcraft", rev = "723bad2030f7bc02dbdb7ad82ef4faeee1014b24" }
+effectcraft-keyframe = { git = "https://github.com/khuxx/effectcraft", rev = "723bad2030f7bc02dbdb7ad82ef4faeee1014b24" }
+effectcraft-project = { git = "https://github.com/khuxx/effectcraft", rev = "723bad2030f7bc02dbdb7ad82ef4faeee1014b24" }
+effectcraft-time = { package = "craft-time", version = "0.1.0", git = "https://github.com/storytold/craft-libs", rev = "a754ce614e68eaa6f767c8ede383085666f89264" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+indexing_slicing = "deny"

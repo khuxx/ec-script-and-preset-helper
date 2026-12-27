@@ -1,0 +1,15 @@
+{
+  "effectcraftAnimationPreset": 4,
+  "name": "Trace Path",
+  "effects": [{
+    "uid": 1, "match": "ADBE Trace Path", "name": "Trace Path", "enabled": true,
+    "kind": { "kind": "Effect", "effect": "Pseudo/ADBE Trace Path" },
+    "children": [
+      { "node": "Prop", "uid": 2, "match": "ADBE Trace Path-0001", "name": "Progress", "value": { "t": "Scalar", "v": 0.0 },
+        "ui": { "kind": "Slider", "min": 0.0, "max": 100.0, "slider_min": 0.0, "slider_max": 100.0, "decimals": 1 } },
+      { "node": "Prop", "uid": 3, "match": "ADBE Trace Path-0002", "name": "Loop", "value": { "t": "Bool", "v": true }, "ui": { "kind": "Checkbox" } }
+    ]
+  }],
+  "properties": [],
+  "textAnimators": []
+}
