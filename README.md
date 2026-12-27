@@ -7,9 +7,6 @@
 
 Use **After Effects scripts** (`.jsx`, `.jsxbin`) and **animation presets** (`.ffx`) in EffectCraft.
 
-**Download:** go to [Releases](https://github.com/khuxx/ec-script-and-preset-helper/releases/latest) and get the latest version for
-Windows, macOS or Linux. How to install it: [Install](#install).
-
 It is an external effect helper: a small program, `effectcraft-helper-script`, that EffectCraft starts next to
 itself. EffectCraft reads no `.ffx` files; the helper turns one into an EffectCraft preset when you apply it.
 
@@ -69,7 +66,7 @@ With all of these, none did.
 [#5761](https://github.com/storytold/effectcraft/pull/5761), [#5762](https://github.com/storytold/effectcraft/pull/5762) (shapes, text, lights and effect settings from After Effects files) are already inside the helper for presets. In
 EffectCraft they do the same for `.aep` projects.
 
-## Install
+## Build and use
 
 1. Go to [Releases](https://github.com/khuxx/ec-script-and-preset-helper/releases/latest), download the latest zip for your system and unzip it.
 2. Close EffectCraft and start the install file in it:
