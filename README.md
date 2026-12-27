@@ -57,9 +57,30 @@ It looks in After Effects' own script and preset folders and in Program Files. T
 
 To convert one script by hand: `effectcraft-helper-script prepare "My Script.jsx"`.
 
+## What was tested
+
+Tested on 25 December 2026 on Windows 11, with our own test builds of EffectCraft and this helper that have the changes above.
+The published helper was then compared with them on 127 of these presets: same pictures.
+
+| | Tested | Work | The others |
+|---|---|---|---|
+| Presets (`.ffx`) | 968 | 968 | |
+| Presets that belong to scripts (Duik, DuESF, MoGlyph FX) | 174 | 174 | |
+| Scripts (`.jsx`, `.jsxbin`) | 264 | 251 | 7 work in part, 3 fail in After Effects too, 2 are partly tested, 1 needs another plug-in |
+| Buttons, settings and windows inside those scripts | 2,051 | 2,028 | mistakes in the script itself, needs an After Effects template, or not tested (licence and update buttons) |
+
+- **Presets:** After Effects' own (text, shapes, backgrounds, transitions, behaviors, image effects), 330 from Particle builder, and a few other packs.
+- **Scripts:** Duik Angela and its panels, MoGlyph FX, AFPHairRig, Ease and Wizz, Curva, MapCtrl, 2D Physics Sim, After Effects' own scripts,
+  167 by kyletmartinez, 35 ivg-scripts, 6 by VictoriaShelest.
+- "Work" means it ran without an error and the result was checked and looks right. At least 512 of the 1,142 presets were
+  judged from their pictures only, not next to After Effects.
+
+Every name: [docs/TESTED.md](docs/TESTED.md). The tracker with the before and after pictures and the reason for each result:
+[docs/tracker.html](docs/tracker.html) (19 MB, download it and open it in a browser).
+
 ## Limits
 
-- Tested on Windows 11 only. The standard folders are the Windows ones.
+- Windows 11 only so far. The standard folders are the Windows ones.
 - Not every script works. Scripts can use parts of After Effects that EffectCraft doesn't have.
 - A preset that needs a plug-in only draws if EffectCraft has that plug-in.
 - Compiled scripts (`.jsxbin`) are decoded to make the copy. Only use this on scripts whose licence allows it.
