@@ -137,6 +137,20 @@ Small steps inside a script:
 
 Reading is slower in EffectCraft, but only scripts that read thousands of values show it.
 
+### Timed in EffectCraft only
+
+| What | Timed | Usual time | Slowest |
+|---|---|---|---|
+| Particle builder presets | 330 | 0.2 s | 0.3 s |
+| All other presets | 638 | 0.3 s | 4.9 s |
+| Duik and DuESF presets | 110 | 0.2 s | 0.3 s |
+| MoGlyph presets | 64 | 0.8 s | 0.9 s |
+| Scripts, without Duik | 226 | under 0.1 s | 0.3 s |
+| Small Duik scripts, loading Duik included | 9 | 1 s | 1.1 s |
+| Duik's other buttons and settings | about 1,030 | 0.1 s | 26 s (baking the expressions of all compositions) |
+
+A preset's time is the average of a group of 14, with all its test pictures. The single times are in the tracker.
+
 ## Limits
 
 - Windows 11 only so far. The standard folders are the Windows ones.
