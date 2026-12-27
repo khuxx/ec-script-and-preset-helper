@@ -1,4 +1,4 @@
-# EC Script Helper (`ec-script-helper`)
+# EC Script and Preset Helper (`ec-script-and-preset-helper`)
 
 > [!WARNING]
 > **Unofficial and early.** This is not part of [EffectCraft](https://github.com/storytold/effectcraft) and isn't
