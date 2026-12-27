@@ -161,5 +161,6 @@ A preset's time is the average of a group of 14, with all its test pictures. The
 ## Licence
 
 MIT or Apache-2.0, at your choice. Other people's work in it: [ATTRIBUTION.md](ATTRIBUTION.md).
+Built by [@khuxx](https://github.com/khuxx), mostly written with Claude Code.
 
 After Effects is a trademark of Adobe Inc. This project has no connection to Adobe.
