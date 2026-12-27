@@ -22,7 +22,7 @@ itself. EffectCraft reads no `.ffx` files; the helper turns one into an EffectCr
 
 ### Easiest: one version with everything
 
-[**EffectCraft with plug-in, script and preset helper support**](https://github.com/khuxx/effectcraft-helpers) is an unofficial copy
+[**EffectCraft with OFX plugin, script and presets helper support**](https://github.com/khuxx/effectcraft-with-ofx-plugin-script-and-presets-helper-support) is an unofficial copy
 of EffectCraft that already has all the pull requests below. Build that one, add this helper, and you need nothing else from this list.
 
 ### Or build it yourself: two pull requests to use the helper at all
