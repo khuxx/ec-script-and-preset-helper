@@ -107,7 +107,6 @@ Every name: [docs/TESTED.md](docs/TESTED.md). The tracker with the before and af
 - Windows 11 only so far. The standard folders are the Windows ones.
 - Not every script works. Scripts can use parts of After Effects that EffectCraft doesn't have.
 - A preset that needs a plug-in only draws if EffectCraft has that plug-in.
-- Compiled scripts (`.jsxbin`) are decoded to make the copy. Only use this on scripts whose licence allows it.
 - Scripts are programs. Only run the ones you trust.
 
 ## Licence
