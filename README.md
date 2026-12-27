@@ -96,8 +96,8 @@ The published helper was then compared with them on 127 of these presets: same p
 - **Presets:** After Effects' own (text, shapes, backgrounds, transitions, behaviors, image effects), 330 from Particle builder, and a few other packs.
 - **Scripts:** Duik Angela and its panels, MoGlyph FX, AFPHairRig, Ease and Wizz, Curva, MapCtrl, 2D Physics Sim, After Effects' own scripts,
   167 by kyletmartinez, 35 ivg-scripts, 6 by VictoriaShelest.
-- "Work" means it ran without an error and the result was checked and looks right. At least 512 of the 1,142 presets were
-  judged from their pictures only, not next to After Effects.
+- "Work" means it ran without an error and the result was checked and looks right. 778 of the 1,142 presets were
+  tested and compared with After Effects, by their settings or their pictures.
 
 Every name: [docs/TESTED.md](docs/TESTED.md). The tracker with the before and after pictures and the reason for each result:
 [docs/tracker.html](docs/tracker.html) (19 MB, download it and open it in a browser).
