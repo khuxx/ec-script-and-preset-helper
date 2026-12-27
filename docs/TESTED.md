@@ -645,3 +645,42 @@ Glyph-N, GroupEFFECTOR, Moglyph_CLONER_Grid, Moglyph_CLONER_Honeycomb, Moglyph_C
 | FFXtoArray.jsx | works |  |
 | FindC4DComps.jsx | works |  |
 | PNGtoEmbedded.jsx | works |  |
+
+## Speed next to After Effects
+
+The same Duik tools on the same test scene in After Effects 2027 and in EffectCraft:
+
+| Duik tool | After Effects | EffectCraft | |
+|---|---|---|---|
+| Copy keyframes | 0.25 s | 0.06 s | faster |
+| Snap keyframes | 0.03 s | 0.01 s | faster |
+| Replace thisComp by comp name | 0.71 s | 0.15 s | faster |
+| Replace layer name by thisLayer | 0.58 s | 0.16 s | faster |
+| Bake expressions, smart | 0.98 s | 0.38 s | faster |
+| Bake expressions, all frames | 1.18 s | 0.58 s | faster |
+| Make an arm | 0.86 s | 0.13 s | faster |
+| Auto-rig the arm | 3.07 s | 2.04 s | faster |
+| Fake camera | 0.52 s | 0.14 s | faster |
+| IK, two-layer + one-layer | 4.16 s | 4.03 s | same |
+| IK, one-layer + two-layer | 1.23 s | 3.05 s | slower |
+| Clean Keyframes, default | 0.92 s | 1.24 s | slower |
+| Clean Keyframes, Bounce | 0.29 s | 1.24 s | slower |
+| Clean Keyframes, no simulation | 0.17 s | 0.89 s | slower |
+
+Small steps inside a script:
+
+| Step | After Effects | EffectCraft |
+|---|---|---|
+| Read a layer's name | 0.002 ms | 0.024 ms |
+| Read a value | 0.006 ms | 0.062 ms |
+| Read a key | 0.008 ms | 0.046 ms |
+| Find a property | 0.018 ms | 0.092 ms |
+| Set a value | 0.22 ms | 0.27 ms |
+| Set a key | 0.34 ms | 0.25 ms |
+| Add and remove a layer | 10.9 ms | 0.4 ms |
+
+Reading is slower in EffectCraft, but only scripts that read thousands of values show it.
+
+Each tool was run once in each program on 25 December 2026, on the same PC, with our test builds of that day. After Effects had its
+window open and EffectCraft ran without one, which may help EffectCraft a little. The other scripts and the presets have not been
+timed in After Effects.
