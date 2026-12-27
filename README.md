@@ -137,10 +137,6 @@ Small steps inside a script:
 
 Reading is slower in EffectCraft, but only scripts that read thousands of values show it.
 
-Each tool was run once in each program on 25 December 2026, on the same PC, with our test builds of that day. After Effects had its
-window open and EffectCraft ran without one, which may help EffectCraft a little. The other scripts and the presets have not been
-timed in After Effects.
-
 ## Limits
 
 - Windows 11 only so far. The standard folders are the Windows ones.
